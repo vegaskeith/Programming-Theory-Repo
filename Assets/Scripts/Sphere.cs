@@ -13,7 +13,7 @@ public class Sphere : Shape
     // Update is called once per frame
     void Update()
     {
-        GetInput
+        GetInput();
    
     }
 
