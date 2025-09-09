@@ -12,6 +12,11 @@ public class Cylinder : Shape
     // Update is called once per frame
     void Update()
     {
+        GetInput();
+    }
+    private void GetInput()
+    {
+        // This method can be expanded for additional input handling if needed
         if (Input.GetKeyDown(KeyCode.UpArrow))
         {
             Debug.Log("up key pressed - cylinder selected");
@@ -27,7 +32,6 @@ public class Cylinder : Shape
             PerformAction(this);
 
         }
-
     }
 
     public override void PerformAction(Shape thisShape)
