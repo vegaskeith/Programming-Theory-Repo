@@ -1,8 +1,31 @@
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 
 public class Cylinder : Shape
 {
-   public float cylinderScale = 100.0f;
+    //ENCAPSULATION cylinder scale with a maximum limit of 500
+    public float cylinderScale
+        { 
+            get 
+            { 
+                return m_cylinderScale; 
+            }
+            set
+            { 
+                if(value > 500.0f)
+                {
+                   Debug.Log("Cylinder scale cannot exceed 500. Setting to max value of 500.");
+                   m_cylinderScale = 500.0f;
+                }
+                else
+                {
+                   m_cylinderScale = value;
+
+                }
+            }
+        }
+    private float m_cylinderScale = 100.0f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -14,6 +37,7 @@ public class Cylinder : Shape
     {
         GetInput();
     }
+    //ABSTRACTION - method to handle input from user
     private void GetInput()
     {
         // This method can be expanded for additional input handling if needed
@@ -37,7 +61,7 @@ public class Cylinder : Shape
     public override void PerformAction(Shape thisShape)
     {
         
-        transform.localScale = new Vector3(shapeSize* cylinderScale, shapeSize * cylinderScale, shapeSize * cylinderScale);
+        transform.localScale = new Vector3(shapeSize* m_cylinderScale, shapeSize * m_cylinderScale, shapeSize * m_cylinderScale);
         Debug.Log("Cylinder action performed.");
     }
 }

@@ -8,6 +8,7 @@ public abstract class Shape : MonoBehaviour
         Cube,
         Cylinder
     }
+    //INHERITANCE - common properties for all shapes
     public ShapeType shapeType;
     public float shapeSize = 1.0f;
 
@@ -23,5 +24,6 @@ public abstract class Shape : MonoBehaviour
        
     }
 
+    //POLYMORPHISM - abstract method to be implemented by derived classes
     public abstract void PerformAction(Shape thisShape);
 }
