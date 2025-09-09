@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Shape : MonoBehaviour
+public abstract class Shape : MonoBehaviour
 {
     public enum ShapeType
     {
@@ -20,6 +20,8 @@ public class Shape : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+       
     }
+
+    public abstract void PerformAction(Shape thisShape);
 }
